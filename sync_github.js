@@ -50,6 +50,8 @@
         case 'feuilleton': case 'lettres': { const cle = k === 'feuilleton' ? 'vus' : 'rep'; if (b.debut && (!a.debut || b.debut < a.debut)) a.debut = b.debut; a[cle] = { ...(b[cle] || {}), ...(a[cle] || {}) }; return; }
         case 'chiffres': Object.entries(b || {}).forEach(([c, n]) => { a[c] = Math.max(a[c] || 0, n || 0); }); return;
         case 'correspondances': Object.entries(b || {}).forEach(([id, cb]) => { const ca = a[id]; if (!ca) { a[id] = cb; return; } if (cb.debut && (!ca.debut || cb.debut < ca.debut)) ca.debut = cb.debut; ca.rep = { ...(cb.rep || {}), ...(ca.rep || {}) }; }); return;
+        // La semaine en cours : jamais revenir à une semaine déjà close, sinon son bilan se rouvre à chaque passage
+        case 'hebdo': if (estObj(b) && (!estObj(a) || (b.lundi || '') > (a.lundi || ''))) r[k] = b; return;
         case 'quizIsrael': a.best = Math.max(a.best || 0, b.best || 0); a.parties = Math.max(a.parties || 0, b.parties || 0); return;
         case 'rates': Object.entries(b || {}).forEach(([w, rb]) => { const ra = a[w]; if (!ra || (rb.n || 0) > (ra.n || 0)) a[w] = rb; }); return;
         case 'xp': case 'written': case 'perfect': case 'remiseAZero': case 'sonsAvisRemis': r[k] = Math.max(a || 0, b || 0); return;
@@ -80,6 +82,8 @@
     if (Array.isArray(r.mesMots)) { const ret = r.mesMotsRetires || {}, aj = r.mesMotsAjouts || {}; r.mesMots = r.mesMots.filter((m) => { const w = NFC(m[0]); return !ret[w] || (aj[w] || 0) > ret[w]; }); }
     // Un enregistrement supprimé (après sa création) ne revient pas
     if (estObj(r.mesVoix)) { const sup = r.mesVoixSuppr || {}; Object.keys(r.mesVoix).forEach((w) => { if ((sup[w] || 0) >= (r.mesVoix[w].t || 0)) delete r.mesVoix[w]; }); }
+    // Le bilan à montrer au démarrage est propre à chaque appareil : fermé ici, il ne revient pas par l'autre
+    if (local.bilanAVoir !== undefined) r.bilanAVoir = local.bilanAVoir; else delete r.bilanAVoir;
     // La série de jours : celle de l'appareil qui a joué le plus récemment
     if ((autre.lastDay || '') > (base.lastDay || '')) r.streak = autre.streak;
     return r;

@@ -4,6 +4,11 @@
    La semaine suivante, la différence donne le bilan, gardé dans S.bilans[lundi].
    Le premier passage de la semaine affiche le bilan de la semaine écoulée, une seule fois. */
 const lundiDe = (d = new Date()) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return dayKey(x); };
+/* Le bilan montré au démarrage est un avis propre à cet appareil : la semaine déjà vue est notée à part,
+   hors de la progression, pour qu'un autre onglet ou la synchronisation ne la fasse pas revenir. */
+const KEY_BILAN_VU = 'ivrit-bilan-vu';
+const bilanVu = () => { try { return localStorage.getItem(KEY_BILAN_VU) || ''; } catch { return ''; } };
+const noterBilanVu = (l) => { try { if (l > bilanVu()) localStorage.setItem(KEY_BILAN_VU, l); } catch { /* tant pis */ } };
 const decaler = (cle, jours) => { const d = new Date(cle + 'T00:00'); d.setDate(d.getDate() + jours); return dayKey(d); };
 function compteurs() {
   return {
@@ -27,7 +32,7 @@ function majHebdo() {
     const jours = joursSemaine(S.hebdo.lundi);
     S.bilans[S.hebdo.lundi] = { ...diff, xp: jours.reduce((t, j) => t + j.xp, 0), joursActifs: jours.filter((j) => j.xp > 0).length, depuis: S.hebdo.depuis || S.hebdo.lundi };
     // Plusieurs semaines sans venir : on ne montre que la dernière, et seulement si elle n'est pas vide
-    if (S.bilans[S.hebdo.lundi].xp > 0) S.bilanAVoir = S.hebdo.lundi;
+    if (S.bilans[S.hebdo.lundi].xp > 0 && S.hebdo.lundi > bilanVu()) S.bilanAVoir = S.hebdo.lundi;
   }
   S.hebdo = { lundi, depuis: S.hebdo ? lundi : dayKey(), base: compteurs() };
   save();
@@ -103,6 +108,9 @@ function montrerBilanAuDemarrage() {
   const l = S.bilanAVoir, b = l && (S.bilans || {})[l];
   if (!b) return;
   delete S.bilanAVoir; save();
+  // Déjà vu sur cet appareil : le drapeau est revenu par un autre onglet ou par la synchronisation
+  if (l <= bilanVu()) return;
+  noterBilanVu(l);
   const fond = document.createElement('div');
   fond.className = 'bl-fenetre';
   fond.innerHTML = `<div class="card bl-carte" role="dialog" aria-modal="true" aria-label="Bilan de la semaine">
