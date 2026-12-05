@@ -225,7 +225,7 @@ function jour() {
   app.innerHTML = `<h2>Jeux</h2>${ongletsJeux('jour')}<h3>Mot caché · défi du jour</h3>
   <p class="sub">Un nouveau mot chaque jour. Touche sa <b>première</b> lettre puis sa <b>dernière</b>. Il se lit de droite à gauche, ou de haut en bas.</p>
   <div class="card center event" id="event">
-    <p style="margin:0">Trouve : <b>${esc(G.word.fr)}</b> <i class="tr">${esc(G.word.tr)}</i> ${sayBtn(G.word.he)}</p>
+    <p class="ev-consigne">Trouve : <b>${esc(G.word.fr)}</b> <i class="tr">${esc(G.word.tr)}</i> ${sayBtn(G.word.he)}</p>
     <div class="timer" id="clock">${done ? '✓' : '0 s'}</div>
     <div class="ws" style="grid-template-columns:repeat(${G.N},1fr)">${G.grid.map((row, r) => row.map((l, c) => `<button class="wc ${found && solved.has(key(r, c)) ? 'ok' : ''}" data-r="${r}" data-c="${c}" lang="he">${l}</button>`).join('')).join('')}</div>
     <p class="hint" id="fb">${done ? 'Défi déjà réussi aujourd’hui. Reviens demain !' : 'Bonus si tu trouves en moins de 20 secondes.'}</p>

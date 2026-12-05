@@ -382,7 +382,7 @@ body.night .vallee > svg { filter: brightness(.72) saturate(1.1); }
 .event { position: relative; overflow: hidden; color: #f0ecff; background: radial-gradient(500px 240px at 25% 30%, rgba(243,166,208,.35), transparent 70%), linear-gradient(#2a1a5e, #1b1450 55%, #0e0a2c); border: 0; }
 .event > * { position: relative; z-index: 1; }
 .event::before { content: ''; position: absolute; right: -50px; top: -60px; width: 210px; height: 210px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #f4f1ff, #cfc8ea 55%, #a59cc9); box-shadow: 0 0 60px rgba(220,210,255,.45); opacity: .9; }
-.event .timer { color: var(--gold); }
+.event .timer { color: var(--gold); text-shadow: 0 2px 10px rgba(14, 10, 44, .95); }
 .event .tr, .event .hint { color: #d8d2f6; }
 .event .say { background: rgba(255,255,255,.15); color: #fff; }
 .event .wc { background: rgba(255,255,255,.1); color: #f0ecff; }
@@ -390,6 +390,10 @@ body.night .vallee > svg { filter: brightness(.72) saturate(1.1); }
 .event .wc.sel { background: var(--gold); color: #1c1a3a; }
 .event .wc.ok { background: var(--accent); color: #fff; box-shadow: 0 0 10px rgba(228,106,146,.7); }
 .event .btn.ghost { background: rgba(255,255,255,.15); color: #fff; }
+/* Le mot à trouver se perdait sur la lune (surtout sur un écran étroit, où elle couvre la moitié de la carte) :
+   il est posé sur un fond sombre, et la lune reste un décor de coin sur mobile. */
+.event .ev-consigne { display: inline-block; margin: 0; padding: 8px 14px; border-radius: 14px; background: rgba(14, 10, 44, .78); }
+@media (max-width: 700px) { .event::before { width: 150px; height: 150px; right: -52px; top: -52px; } }
 .ev-petal { position: absolute; width: 11px; height: 7px; border-radius: 60% 0 60% 0; background: linear-gradient(135deg, #ffd6ea, #f3a6d0); z-index: 0; }
 .ev-fly { position: absolute; z-index: 0; filter: drop-shadow(0 0 6px #fff); }
 
