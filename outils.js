@@ -517,7 +517,7 @@ function grammaire(id, etape) {
   const prec = GRAMMAIRE[i - 1], suiv = GRAMMAIRE[i + 1];
   const partie = GRAMMAIRE_PARTIES.find((p) => p.ids.includes(l.id));
   const tete = `<div class="q-head"><a href="#/grammaire">← Toutes les leçons</a><span>${partie ? `${partie.em} ${esc(partie.titre)}` : `${i + 1}/${GRAMMAIRE.length}`}</span></div><h2>${l.em} ${texteGram(l.titre)}</h2>`;
-  const exemple = (e) => `<div class="gr-ex"><div class="gr-ex-he">${HE(e.he)}</div><small>${TRS(e.tr)}${esc(e.fr)}</small>${sayBtn(e.he)}${plusGram(e)}</div>`;
+  const exemple = (e) => `<div class="gr-ex"><div class="gr-ex-he">${HE(e.he)}</div><small>${TRS(e.tr)}${esc(e.fr)}</small>${sayBtn(e.he)}${plusGram(e) || '<span class="re-deja" title="Déjà dans le vocabulaire du site : rien à ajouter à tes mots">✓ déjà dans le vocabulaire</span>'}</div>`;
   const piedNav = `<div class="row mt" style="justify-content:space-between">${prec ? `<a class="btn ghost" href="#/grammaire/${prec.id}">← Leçon précédente</a>` : '<span></span>'}${suiv ? `<a class="btn ghost" href="#/grammaire/${suiv.id}">Leçon suivante →</a>` : '<span></span>'}</div>`;
   if (etape === 'tout') {
     app.innerHTML = `${tete}

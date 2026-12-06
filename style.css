@@ -749,6 +749,7 @@ body.night .ch-j { display: none; }
 .gr-ex { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); text-align: center; }
 .gr-ex-he .he { font-size: 1.55rem; }
 .gr-ex small { color: var(--muted); }
+.gr-ex .re-deja { font-size: .72rem; font-weight: 700; }
 .gr-essentiel .gr-ex { margin-top: 4px; background: var(--bg); }
 .gr-fin { text-align: center; }
 .gr-fin .em { font-size: 2.4rem; }
