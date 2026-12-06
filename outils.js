@@ -52,7 +52,7 @@ function histoire(id, mode) {
     ${n > 0 ? '<div class="row" style="margin-bottom:12px"><button class="btn ghost" id="prevLine">← Phrase précédente</button></div>' : ''}
     <div class="card">
       <b>${esc(st.who)}</b>
-      <div class="center"><div class="big">${phraseCliquable(l.he)}</div><p class="hint mots-aide">Touche un mot pour voir son sens.</p><div class="bulle-mot" id="bulleMot" hidden></div><div class="tr">${esc(l.tr)}</div><div>${esc(l.fr)}</div><div class="mt">${sayBtn(l.he, '🔊 Écouter')}</div></div>
+      <div class="center"><div class="big">${phraseCliquable(l.he)}</div><p class="hint mots-aide">Touche un mot pour voir son sens.</p><div class="bulle-mot" id="bulleMot" hidden></div><div class="tr">${esc(l.tr)}</div><div>${esc(l.fr)}</div><div class="row mt" style="justify-content:center">${sayBtn(l.he, '🔊 Écouter')}${boutonPhrase(0)}</div></div>
       ${l.choices ? `<p class="sub mt center">Que réponds-tu ?</p><div class="col-choices">${shuffle(l.choices).map((c) => `<button class="opt choice" data-he="${esc(c.he)}" data-ok="${c.ok ? 1 : 0}"><span class="he" lang="he" dir="rtl">${esc(c.he)}</span><small class="tr">${esc(c.tr)}</small></button>`).join('')}</div>
       <p class="center hint" id="fb">&nbsp;</p>` : `<div class="row mt" style="justify-content:center"><button class="btn gold" id="end">Terminer l’histoire</button></div>`}
     </div>
@@ -62,6 +62,7 @@ function histoire(id, mode) {
       return mots.length ? `<details class="card hist-mots" id="motsLigne" ${voirMots ? 'open' : ''}><summary>📚 Mots de cette phrase${nv ? ` · ${nv} nouveau${nv > 1 ? 'x' : ''}` : ''}</summary>${mots.map(ligneMot).join('')}</details>` : '';
     })()}`;
     brancherMotsClic($('.mots-clic').parentElement, $('#bulleMot'));
+    brancherPhrases([l]);
     const zoneMots = $('#motsLigne');
     if (zoneMots) { zoneMots.ontoggle = () => { voirMots = zoneMots.open; }; brancherMots(zoneMots); }
     later(() => speak(l.he), 250);
@@ -264,10 +265,11 @@ function jour() {
    (plusieurs mots avec ponctuation ou pronom, voir dicoCatAuto), dans le thème de cartes
    « Mes phrases », et donc dans les révisions. */
 // La transcription de la phrase : mot à mot, en reprenant celles que le site connaît déjà
-const phraseTr = (s) => (s.w && s.w.length ? s.w.map(([he]) => trouverTr(he)).join(' ') : trouverTr(s.he));
+const phraseTr = (s) => s.tr || (s.w && s.w.length ? s.w.map(([he]) => trouverTr(he)).join(' ') : trouverTr(s.he));
+const boutonPhrase = (i, cls = 'link') => `<button type="button" class="${cls} add-ph" data-i="${i}"></button>`;
 function blocPhrase(s, i) {
   return `<div class="sent"><div class="row" style="justify-content:flex-end;gap:6px"><span dir="rtl" lang="he" class="words">${s.w.map(([he, fr]) => `<button class="w he" data-g="${esc(fr)}" data-he="${esc(he)}">${esc(he)}</button>`).join(' ')}</span>${sayBtn(s.he)}</div>
-    <div class="row sent-actions"><button class="link" data-t="${i}">Voir la traduction</button><button type="button" class="link add-ph" data-i="${i}"></button></div>
+    <div class="row sent-actions"><button class="link" data-t="${i}">Voir la traduction</button>${boutonPhrase(i)}</div>
     <div class="tr" id="t${i}" hidden>${esc(s.fr)}</div></div>`;
 }
 function brancherPhrases(sentences) {
