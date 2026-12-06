@@ -258,6 +258,32 @@ function jour() {
   }));
 }
 
+/* ============ Les phrases du journal : les ajouter à ses phrases ============
+   Chaque phrase en hébreu simple d'un article (l'article du jour comme les petits articles)
+   peut rejoindre « Mes mots » : elle arrive dans le dictionnaire, rubrique « Phrases »
+   (plusieurs mots avec ponctuation ou pronom, voir dicoCatAuto), dans le thème de cartes
+   « Mes phrases », et donc dans les révisions. */
+// La transcription de la phrase : mot à mot, en reprenant celles que le site connaît déjà
+const phraseTr = (s) => (s.w && s.w.length ? s.w.map(([he]) => trouverTr(he)).join(' ') : trouverTr(s.he));
+function blocPhrase(s, i) {
+  return `<div class="sent"><div class="row" style="justify-content:flex-end;gap:6px"><span dir="rtl" lang="he" class="words">${s.w.map(([he, fr]) => `<button class="w he" data-g="${esc(fr)}" data-he="${esc(he)}">${esc(he)}</button>`).join(' ')}</span>${sayBtn(s.he)}</div>
+    <div class="row sent-actions"><button class="link" data-t="${i}">Voir la traduction</button><button type="button" class="link add-ph" data-i="${i}"></button></div>
+    <div class="tr" id="t${i}" hidden>${esc(s.fr)}</div></div>`;
+}
+function brancherPhrases(sentences) {
+  $$('.add-ph').forEach((b) => {
+    const s = sentences[+b.dataset.i];
+    if (!s) return;
+    const maj = () => { const dedans = estDansMesMots(s.he); b.textContent = dedans ? '⭐ Retirer de mes phrases' : '➕ Ajouter à mes phrases'; b.classList.toggle('dedans', dedans); };
+    b.onclick = () => {
+      if (estDansMesMots(s.he)) { retirerMesMots(s.he); toast('Phrase retirée de tes phrases'); }
+      else { ajouterMesMots([NFC(s.he), phraseTr(s), s.fr]); toast('⭐ Phrase ajoutée à tes phrases et à tes cartes'); }
+      maj();
+    };
+    maj();
+  });
+}
+
 /* ============ Feuille de route : lire un journal en hébreu ============ */
 const readDone = () => S.articles.length;
 function roadmapSteps() {
@@ -339,12 +365,13 @@ function journal(id) {
   <div class="card">
     <h2 class="center" style="font-size:2rem">${HE(art.title)}</h2>
     <p class="hint center">Touche un mot pour le comprendre.</p>
-    <div id="sents">${art.sentences.map((s, i) => `<div class="sent"><div class="row" style="justify-content:flex-end;gap:6px"><span dir="rtl" lang="he" class="words">${s.w.map(([he, fr]) => `<button class="w he" data-g="${esc(fr)}" data-he="${esc(he)}">${esc(he)}</button>`).join(' ')}</span>${sayBtn(s.he)}</div><button class="link" data-t="${i}">Voir la traduction</button><div class="tr" id="t${i}" hidden>${esc(s.fr)}</div></div>`).join('')}</div>
+    <div id="sents">${art.sentences.map(blocPhrase).join('')}</div>
     <p class="center" id="gloss" style="min-height:1.6em;font-weight:800">&nbsp;</p>
     <div class="section"><b>${esc(art.q)}</b><div class="col-choices mt">${art.opts.map((o, i) => `<button class="opt ans" data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="center hint" id="fb">&nbsp;</p></div>
   </div>`;
   $$('.w').forEach((b) => (b.onclick = () => { $$('.w.on').forEach((x) => x.classList.remove('on')); b.classList.add('on'); gloseArticle(b, $('#gloss')); speak(b.dataset.he); }));
-  $$('.link').forEach((b) => (b.onclick = () => { $('#t' + b.dataset.t).hidden = false; b.remove(); }));
+  $$('.link[data-t]').forEach((b) => (b.onclick = () => { $('#t' + b.dataset.t).hidden = false; b.remove(); }));
+  brancherPhrases(art.sentences);
   $$('.ans').forEach((b) => (b.onclick = () => {
     if (+b.dataset.i === art.a) {
       b.classList.add('ok'); lucioles(b); $$('.ans').forEach((x) => (x.disabled = true));

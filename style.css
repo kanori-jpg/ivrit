@@ -259,6 +259,9 @@ h2 { font-size: 1.6rem; }
 .step small { color: var(--muted); }
 .sent { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .words { font-size: 1.7rem; }
+/* Sous chaque phrase d'article : voir la traduction, et l'ajouter à ses phrases */
+.sent-actions { gap: 16px; margin-top: 4px; }
+.add-ph.dedans { color: var(--green); }
 .w { background: none; font-size: inherit; border-radius: 6px; padding: 0 2px; color: var(--ink); }
 .w.on, .w:hover { background: var(--blue-soft); }
 .link { background: none; color: var(--blue); font-weight: 700; font-size: .85rem; padding: 0; }

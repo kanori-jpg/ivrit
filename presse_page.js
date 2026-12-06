@@ -25,7 +25,7 @@ function presse(id) {
     </div>
     <h3 class="mt">En hébreu simple</h3>
     <p class="hint">Un court résumé du titre, avec les voyelles. Touche un mot pour le comprendre.</p>
-    <div id="sents">${art.sentences.map((s, i) => `<div class="sent"><div class="row" style="justify-content:flex-end;gap:6px"><span dir="rtl" lang="he" class="words">${s.w.map(([he, fr]) => `<button class="w he" data-g="${esc(fr)}" data-he="${esc(he)}">${esc(he)}</button>`).join(' ')}</span>${sayBtn(s.he)}</div><button class="link" data-t="${i}">Voir la traduction</button><div class="tr" id="t${i}" hidden>${esc(s.fr)}</div></div>`).join('')}</div>
+    <div id="sents">${art.sentences.map(blocPhrase).join('')}</div>
     <p class="center" id="gloss" style="min-height:1.6em;font-weight:800">&nbsp;</p>
     <div class="section"><b>${esc(art.q)}</b><div class="col-choices mt">${art.opts.map((o, i) => `<button class="opt ans" data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="center hint" id="fb">&nbsp;</p></div>
     <p class="center mt"><a class="btn" href="${esc(art.lien)}" target="_blank" rel="noopener">Lire l’article original (${esc(art.src)}) ↗</a></p>
@@ -38,6 +38,7 @@ function presse(id) {
   $('#uneTr').onclick = (e) => { $('#uneFr').hidden = false; e.target.remove(); };
   $$('.w').forEach((b) => (b.onclick = () => { $$('.w.on').forEach((x) => x.classList.remove('on')); b.classList.add('on'); gloseArticle(b, $('#gloss')); speak(b.dataset.he); }));
   $$('.link[data-t]').forEach((b) => (b.onclick = () => { $('#t' + b.dataset.t).hidden = false; b.remove(); }));
+  brancherPhrases(art.sentences);
   $$('.ans').forEach((b) => (b.onclick = () => {
     if (+b.dataset.i === art.a) {
       b.classList.add('ok'); lucioles(b); $$('.ans').forEach((x) => (x.disabled = true));
