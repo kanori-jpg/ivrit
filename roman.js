@@ -13,7 +13,7 @@
    { quiz: { n: meilleur score }, lus: { n: date }, marque: { n, i }, choix: id du suspect désigné } */
 const ROMAN_SEUIL = 2;
 if (typeof ROMAN !== 'undefined' && !ROMAN.id) ROMAN.id = 'jaffa';
-const LIVRES = [typeof ROMAN !== 'undefined' && ROMAN, typeof ROMAN2 !== 'undefined' && ROMAN2, typeof ROMAN3 !== 'undefined' && ROMAN3, typeof ROMAN4 !== 'undefined' && ROMAN4, typeof ROMAN5 !== 'undefined' && ROMAN5, typeof ROMAN6 !== 'undefined' && ROMAN6].filter(Boolean);
+const LIVRES = [typeof ROMAN !== 'undefined' && ROMAN, typeof ROMAN2 !== 'undefined' && ROMAN2, typeof ROMAN3 !== 'undefined' && ROMAN3, typeof ROMAN4 !== 'undefined' && ROMAN4, typeof ROMAN5 !== 'undefined' && ROMAN5, typeof ROMAN6 !== 'undefined' && ROMAN6, typeof ROMAN7 !== 'undefined' && ROMAN7].filter(Boolean);
 const livreParId = (id) => LIVRES.find((l) => l.id === id);
 const lienLivre = (l, suite) => `#/roman/${l.id}${suite ? '/' + suite : ''}`;
 function etatLivre(l) {
