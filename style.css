@@ -3331,6 +3331,8 @@ a.rm-ch:hover { transform: translateY(-1px); }
 .rm-livre-txt b { font-size: 1.15rem; }
 .rm-livre-txt .he { color: var(--muted); font-size: 1.1rem; }
 .rm-livre-txt small { color: var(--muted); }
+/* L'étiquette du niveau d'un roman (« Facile »…), dans la bibliothèque et sur sa couverture */
+.rm-niveau { align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: var(--blue-soft); border: 1px solid var(--line); color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .rm-couverture .row { display: flex; flex-wrap: wrap; gap: 10px; }
 .rm-ch-cpb { border: 2px dashed var(--gold); }
 .rm-carnet { max-width: 760px; margin: 0 auto; background: #fbf6e9; color: #2f2a22; border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 26px 28px; background-image: repeating-linear-gradient(#fbf6e9 0 31px, #e4dcc6 31px 32px); }

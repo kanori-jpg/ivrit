@@ -13,7 +13,7 @@
    { quiz: { n: meilleur score }, lus: { n: date }, marque: { n, i }, choix: id du suspect désigné } */
 const ROMAN_SEUIL = 2;
 if (typeof ROMAN !== 'undefined' && !ROMAN.id) ROMAN.id = 'jaffa';
-const LIVRES = [typeof ROMAN !== 'undefined' && ROMAN, typeof ROMAN2 !== 'undefined' && ROMAN2].filter(Boolean);
+const LIVRES = [typeof ROMAN !== 'undefined' && ROMAN, typeof ROMAN2 !== 'undefined' && ROMAN2, typeof ROMAN3 !== 'undefined' && ROMAN3].filter(Boolean);
 const livreParId = (id) => LIVRES.find((l) => l.id === id);
 const lienLivre = (l, suite) => `#/roman/${l.id}${suite ? '/' + suite : ''}`;
 function etatLivre(l) {
@@ -70,7 +70,7 @@ function romanBibliotheque() {
       <p class="sub">De longues histoires en hébreu, à lire et à écouter chapitre par chapitre. Le niveau monte doucement d’un chapitre à l’autre.</p></section>
     <div class="rm-biblio">${LIVRES.map((l) => `<a class="rm-livre" href="${lienLivre(l)}">
         <span class="rm-livre-em">${l.em || '📖'}</span>
-        <span class="rm-livre-txt"><b>${esc(l.titre)}</b><span class="he" lang="he" dir="rtl">${esc(l.titreHe)}</span>
+        <span class="rm-livre-txt"><b>${esc(l.titre)}</b><span class="he" lang="he" dir="rtl">${esc(l.titreHe)}</span>${l.niveau ? `<span class="rm-niveau">${esc(l.niveau)}</span>` : ''}
           <small>${esc(l.accroche || l.resume.split('. ')[0] + '.')}</small>${progresLivre(l)}</span>
       </a>`).join('')}</div>`;
 }
@@ -80,7 +80,7 @@ function romanAccueil(l) {
   app.innerHTML = `${LIVRES.length > 1 ? '<div class="q-head"><a href="#/roman">← Les romans</a><span></span></div>' : ''}
     <section class="card rm-couverture">
       <span class="he rm-couv-he" lang="he" dir="rtl">${esc(l.titreHe)}</span>
-      <h2>${l.em || '📚'} ${esc(l.titre)}</h2>
+      <h2>${l.em || '📚'} ${esc(l.titre)}</h2>${l.niveau ? `<p class="center" style="margin:0 0 6px"><span class="rm-niveau">${esc(l.niveau)}</span></p>` : ''}
       <p class="sub">${esc(l.resume)}</p>
       ${progresLivre(l)}
       <div class="row">${boutonLecture(l)}${l.carnet ? `<a class="btn ghost" href="${lienLivre(l, 'carnet')}">📓 Carnet d’enquête</a>` : ''}</div>
