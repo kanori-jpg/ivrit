@@ -37,6 +37,9 @@ window.GLOSES_HEBDO = Object.assign(window.GLOSES_HEBDO || {}, {
   // Sh
   'שׁוֹלֵחַ': ['envoie (il)', 'sholéakh'], 'יוֹשֵׁב': ['est assis, s’assied (il)', 'yoshev'],
   'תָּשִׁיר': ['chante ! (à un homme)', 'tashir'], 'וּמִסְתַּכְּלִים': ['et regardent', 'oumistaklim'],
-  // T
+  // Faux amis du découpage en préfixes : שְׁמִי était lu שֶׁ + מִי, et שָׂמָה שֶׁ + מָה
+  'שְׁמִי': ['mon nom (שְׁמִי… : je m’appelle…)', 'shmi'], 'שָׂמָה': ['pose, met (elle)', 'sama'],
+  'לְאַף': ['à (dans לְאַף אֶחָד : à personne)', 'leaf'], 'מֵאָז': ['depuis', 'meaz'],
+  'וְהַגָּדוֹל': ['et le plus grand', 'vehagadol'],
   'תַּלְמִידִים': ['élèves', 'talmidim'], 'טֶקְסְט': ['un texte, un message écrit', 'tekst'],
 });
