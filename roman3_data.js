@@ -5,7 +5,7 @@
    Pas d'enquête ici, pas de carnet : on lit une rencontre, du premier message jusqu'à un an plus tard.
    phrases : [hébreu, transcription, français] ; quiz : 3 questions, 2 bonnes réponses pour ouvrir le chapitre suivant. */
 const ROMAN3 = {
-  id: 'numero', titre: 'Le mauvais numéro', titreHe: 'הַמִּסְפָּר הַלֹּא נָכוֹן', em: '📱', niveau: 'Facile',
+  id: 'numero', titre: 'Le mauvais numéro', titreHe: 'הַמִּסְפָּר הַלֹּא נָכוֹן', em: '📱', niveau: 'A1',
   accroche: 'Un message envoyé au mauvais numéro, un soir, dans une boutique de fleurs de Haïfa.',
   resume: 'Tamar a vingt-six ans et vend des fleurs à Haïfa. Un mardi soir, alors qu’elle ferme la boutique, un inconnu lui écrit : « Je suis déjà au café. Où es-tu ? » Ce n’est pas à elle qu’il écrit — et pourtant ils vont se répondre tous les jours pendant un an. Une histoire simple, au présent, pour une première lecture suivie.',
   chapitres: [

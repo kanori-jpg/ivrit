@@ -5,7 +5,7 @@
    portent des subordonnées (שֶׁ, כִּי, כְּשֶׁ, אַחֲרֵי שֶׁ). Dix chapitres de vingt phrases.
    phrases : [hébreu, transcription, français] ; quiz : 3 questions, 2 bonnes réponses pour ouvrir le chapitre suivant. */
 const ROMAN5 = {
-  id: 'khatsot', titre: 'Le bus de minuit', titreHe: 'הָאוֹטוֹבּוּס שֶׁל חֲצוֹת', em: '🚌', niveau: 'Moyen',
+  id: 'khatsot', titre: 'Le bus de minuit', titreHe: 'הָאוֹטוֹבּוּס שֶׁל חֲצוֹת', em: '🚌', niveau: 'A2',
   accroche: 'Une nuit de bus de Tel-Aviv à Eilat, pour revoir une sœur à qui on ne parle plus depuis trois ans.',
   resume: 'Mikhal a vingt-neuf ans et elle est photographe à Tel-Aviv. Un mardi soir d’octobre, sa mère l’appelle : Dafna, sa sœur aînée, a pleuré au téléphone la veille — et les deux sœurs ne se sont plus parlé depuis trois ans. À onze heures du soir, Mikhal prend un sac et monte dans le bus de minuit pour Eilat. Dix chapitres racontés au passé : le roman à lire après les deux faciles, quand on veut quitter le présent.',
   chapitres: [

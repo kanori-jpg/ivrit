@@ -5,7 +5,7 @@
    ne donnaient pas à lire. Presque tout au présent, des phrases courtes, dix chapitres de dix-huit phrases.
    phrases : [hébreu, transcription, français] ; quiz : 3 questions, 2 bonnes réponses pour ouvrir le chapitre suivant. */
 const ROMAN4 = {
-  id: 'kafe', titre: 'Un chien nommé Kafé', titreHe: 'כֶּלֶב בְּשֵׁם קָפֶה', em: '🐕', niveau: 'Facile',
+  id: 'kafe', titre: 'Un chien nommé Kafé', titreHe: 'כֶּלֶב בְּשֵׁם קָפֶה', em: '🐕', niveau: 'A1',
   accroche: 'Un grand chien marron attend devant une boulangerie de Jérusalem, à quatre heures et demie du matin.',
   resume: 'Itamar a vingt-quatre ans. Il est étudiant et se lève avant le jour pour travailler dans une boulangerie de Jérusalem. Un matin, un grand chien marron attend devant la porte. Personne ne vient le chercher, alors Itamar l’appelle Kafé — et le chien lui fait peu à peu connaître toute la rue. Mais Kafé, lui, cherche quelqu’un. Dix chapitres au présent, racontés par un garçon : l’occasion de lire les formes du masculin.',
   chapitres: [

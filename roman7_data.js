@@ -7,7 +7,7 @@
    Dix chapitres de dix-huit phrases. Narrateur : un homme de soixante-trois ans.
    phrases : [hébreu, transcription, français] ; quiz : 3 questions, 2 bonnes réponses pour ouvrir le chapitre suivant. */
 const ROMAN7 = {
-  id: 'milim', titre: 'Les premiers mots', titreHe: 'הַמִּלִּים הָרִאשׁוֹנוֹת', em: '✏️', niveau: 'Facile',
+  id: 'milim', titre: 'Les premiers mots', titreHe: 'הַמִּלִּים הָרִאשׁוֹנוֹת', em: '✏️', niveau: 'A1',
   accroche: 'À soixante-trois ans, Daniel arrive d’Argentine et ne peut pas parler à ses petits-enfants.',
   resume: 'Daniel a soixante-trois ans. Il a été ingénieur quarante ans à Buenos Aires ; à Beer-Sheva, il ne sait pas dire « lait ». Sa fille Miri est médecin là-bas, et ses deux petits-enfants, Omer et Shani, ne parlent qu’hébreu. Dix chapitres sur une année d’oulpan : les lettres, la honte, un kilo de tomates, un examen manqué, une histoire de lapin lue à voix haute. Phrases courtes au présent, bâties sur l’infinitif et les mots qui l’appellent — רוֹצֶה לְ, יָכוֹל לְ, צָרִיךְ לְ, אָסוּר לְ, אֶפְשָׁר לְ.',
   chapitres: [

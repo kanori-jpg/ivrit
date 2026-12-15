@@ -8,7 +8,7 @@ const ROMAN9 = {
   titre: 'Le coq du voisin',
   titreHe: 'הַתַּרְנְגוֹל שֶׁל הַשָּׁכֵן',
   em: '🐓',
-  niveau: 'Facile',
+  niveau: 'A2',
   accroche: 'Un coq au rez-de-chaussée, en plein milieu de la ville.',
   resume: "Adi traduit des contrats chez elle, au deuxième étage. Depuis trois semaines, un coq la réveille à cinq heures du matin. Elle descend pour se disputer avec le voisin — et elle remonte avec une tout autre histoire.",
   chapitres: [

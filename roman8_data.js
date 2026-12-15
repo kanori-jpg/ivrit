@@ -8,7 +8,7 @@ const ROMAN8 = {
   titre: 'Le taxi de Ronit',
   titreHe: 'הַמּוֹנִית שֶׁל רוֹנִית',
   em: '🚕',
-  niveau: 'Facile',
+  niveau: 'A1',
   accroche: 'Dix passagers, dix questions, une ville entière.',
   resume: "Ronit conduit un taxi à Tel-Aviv depuis douze ans. Elle commence à cinq heures du matin et elle demande toujours la même chose : « Où allez-vous ? » Un roman tout en questions — et en réponses auxquelles elle ne s'attendait pas.",
   chapitres: [

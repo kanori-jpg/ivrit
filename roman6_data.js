@@ -6,7 +6,7 @@
    que les cinq autres romans n’abordent nulle part. Dix chapitres de vingt phrases.
    phrases : [hébreu, transcription, français] ; quiz : 3 questions, 2 bonnes réponses pour ouvrir le chapitre suivant. */
 const ROMAN6 = {
-  id: 'ptakim', titre: 'Les petits mots de Savta', titreHe: 'הַפְּתָקִים שֶׁל סַבְתָּא', em: '🍲', niveau: 'Moyen',
+  id: 'ptakim', titre: 'Les petits mots de Savta', titreHe: 'הַפְּתָקִים שֶׁל סַבְתָּא', em: '🍲', niveau: 'A2',
   accroche: 'Une petite cuisine dans le port d’Acre, et des mots laissés dans les tiroirs par une grand-mère de quatre-vingt-un ans.',
   resume: 'Gil, vingt-sept ans, travaillait dans un bureau à Haïfa. En juillet, sa grand-mère Rivka entre à l’hôpital et lui met dans la main la clé du restaurant de poissons qu’elle a tenu quarante ans dans le port d’Acre. Il ne sait pas cuisiner. Dans chaque tiroir, un petit mot de son écriture lui dit quoi faire. Dix chapitres au passé, portés par les ordres et le futur de ces petits mots — תִּפְתַּח, אַל תְּמַהֵר, אַתָּה תִּלְמַד : la suite du niveau moyen, après « Le bus de minuit ».',
   chapitres: [

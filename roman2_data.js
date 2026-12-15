@@ -4,7 +4,7 @@
    carnet : ce qui s'ajoute au carnet d'enquête à la fin du chapitre ([type, texte]).
    Avant le dernier chapitre, la lectrice désigne le coupable parmi les suspects. */
 const ROMAN2 = {
-  id: 'festival', titre: 'La dernière nuit du festival', titreHe: 'הַלַּיְלָה הָאַחֲרוֹן שֶׁל הַפֶסְטִיבָל', em: '🎬',
+  id: 'festival', titre: 'La dernière nuit du festival', titreHe: 'הַלַּיְלָה הָאַחֲרוֹן שֶׁל הַפֶסְטִיבָל', em: '🎬', niveau: 'B1',
   resume: 'Tel-Aviv, pendant le festival du film. À l’aube, le directeur du festival est retrouvé mort dans la piscine sur le toit d’un grand hôtel de la plage. Noga Ben-Ami, jeune inspectrice, mène sa première enquête pour meurtre. Cinq suspects, un photographe aux yeux verts… et un carnet à remplir avant de désigner le coupable.',
   carnet: true, carnetTitre: 'Le carnet de Noga', question: 'Qui a tué Amnon Dekel ?', coupable: 'ronit',
   accroche: 'Un meurtre dans un grand hôtel de la plage, à Tel-Aviv. À toi de trouver le coupable.',
