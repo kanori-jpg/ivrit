@@ -13,7 +13,7 @@
    { quiz: { n: meilleur score }, lus: { n: date }, marque: { n, i }, choix: id du suspect désigné } */
 const ROMAN_SEUIL = 2;
 if (typeof ROMAN !== 'undefined' && !ROMAN.id) ROMAN.id = 'jaffa';
-const LIVRES = [typeof ROMAN !== 'undefined' && ROMAN, typeof ROMAN2 !== 'undefined' && ROMAN2, typeof ROMAN3 !== 'undefined' && ROMAN3, typeof ROMAN4 !== 'undefined' && ROMAN4, typeof ROMAN5 !== 'undefined' && ROMAN5, typeof ROMAN6 !== 'undefined' && ROMAN6, typeof ROMAN7 !== 'undefined' && ROMAN7, typeof ROMAN8 !== 'undefined' && ROMAN8, typeof ROMAN9 !== 'undefined' && ROMAN9, typeof ROMAN10 !== 'undefined' && ROMAN10, typeof ROMAN11 !== 'undefined' && ROMAN11, typeof ROMAN12 !== 'undefined' && ROMAN12, typeof ROMAN13 !== 'undefined' && ROMAN13, typeof ROMAN14 !== 'undefined' && ROMAN14].filter(Boolean);
+const LIVRES = [typeof ROMAN !== 'undefined' && ROMAN, typeof ROMAN2 !== 'undefined' && ROMAN2, typeof ROMAN3 !== 'undefined' && ROMAN3, typeof ROMAN4 !== 'undefined' && ROMAN4, typeof ROMAN5 !== 'undefined' && ROMAN5, typeof ROMAN6 !== 'undefined' && ROMAN6, typeof ROMAN7 !== 'undefined' && ROMAN7, typeof ROMAN8 !== 'undefined' && ROMAN8, typeof ROMAN9 !== 'undefined' && ROMAN9, typeof ROMAN10 !== 'undefined' && ROMAN10, typeof ROMAN11 !== 'undefined' && ROMAN11, typeof ROMAN12 !== 'undefined' && ROMAN12, typeof ROMAN13 !== 'undefined' && ROMAN13, typeof ROMAN14 !== 'undefined' && ROMAN14, typeof ROMAN15 !== 'undefined' && ROMAN15, typeof ROMAN16 !== 'undefined' && ROMAN16].filter(Boolean);
 const livreParId = (id) => LIVRES.find((l) => l.id === id);
 const lienLivre = (l, suite) => `#/roman/${l.id}${suite ? '/' + suite : ''}`;
 function etatLivre(l) {
